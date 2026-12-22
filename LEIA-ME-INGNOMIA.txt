@@ -1,0 +1,44 @@
+INGNOMIA DESIGN STUDIO 1.0 — instalação e primeiro teste
+
+O ZIP contém o site clínico original, com a aba Ingnomia adicionada a todas
+as páginas. Os scripts e estilos clínicos foram preservados. O módulo novo
+usa ingnomia.html, ingnomia.css, ingnomia.js e o Supabase exclusivo do jogo.
+
+1. Faça backup do site publicado. Extraia o ZIP e envie seu conteúdo à raiz
+   do mesmo repositório GitHub Pages (a pasta em que já existe index.html).
+   Não envie a versão antiga compactada junto.
+2. Abra Authentication no projeto Supabase Ingnomia Design Studio.
+   Garanta que o provedor Email esteja habilitado. Em URL Configuration,
+   configure a URL do site publicado e permita o redirect exato para
+   https://SEU-SITE/SEU-REPOSITORIO/ingnomia.html, ajustando ao endereço real.
+3. Abra o site publicado e a aba Ingnomia. Crie sua conta com e-mail e senha
+   ou crie o usuário no painel do Supabase. Caso o Supabase solicite confirmação
+   de e-mail, confirme a conta antes de entrar. Após criar sua conta pessoal,
+   considere desabilitar inscrições públicas no projeto do jogo.
+4. Ao entrar, o aplicativo inicializa o workspace pessoal e os seis grupos.
+   O arquivo SQL já foi executado pelo usuário; NÃO execute novamente.
+   Nenhuma categoria ou registro da planilha foi importado nesta entrega.
+5. Teste: crie um catálogo "Biomas", uma opção "Pântano" com cor verde,
+   uma categoria "Animais" e um campo "Bioma" (Seleção de catálogo, destino
+   Biomas). Cadastre um animal e escolha Pântano. Salve e veja a cor;
+   mude a cor no catálogo e verifique a atualização dos registros.
+6. Entre com a mesma conta no celular para acessar os mesmos registros.
+   O app atualiza os dados ao retornar à página e a cada minuto quando
+   não estiver editando. "Atualizar" também consulta o banco novamente.
+7. Os registros são arquivados, não apagados. Marque "Ver arquivados" para
+   acessar e restaurar. Um campo pode ser salvo sozinho, ou todos de uma vez.
+   Salvamento de vários campos usa requisições separadas: se houver erro,
+   algumas alterações podem já ter sido gravadas. Atualize e confira.
+
+Segurança: a chave publishable é pública e não dá autorização ilimitada.
+O aplicativo usa o login e as políticas RLS do projeto Ingnomia. Ele não
+carrega os scripts clínicos nem acessa o banco clínico. Como as páginas
+compartilham o domínio, não há isolamento completo de origem do navegador;
+para isolamento total, hospede o módulo do jogo em outro domínio/origem.
+Não coloque senhas de banco nem a service_role no site.
+
+Validação: sintaxe JavaScript, links locais, integridade do ZIP, simulação
+de navegação, formulários, busca e cores com dados de teste. O login real
+e operações do Supabase precisam ser testados após a publicação; não foi
+usada uma conta do usuário nem criados dados reais. A migração da planilha
+e as visualizações avançadas da etapa 4 ficaram fora desta entrega.

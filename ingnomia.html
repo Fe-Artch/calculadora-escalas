@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingnomia Design Studio</title>
+<link rel="stylesheet" href="ingnomia.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script defer src="ingnomia.js"></script>
+</head>
+<body>
+<header class="top">
+<nav aria-label="Ferramentas do site"><a href="index.html">Início</a><a href="escalas.html">Escalas</a><a href="frases.html">Frases</a><a href="contatos.html">Contatos</a><a href="agenda.html">Agenda</a><a href="implementacoes.html">Fila de Implementação</a><a href="eem.html">EEM</a><a href="diagnostic-criteria.html">Critérios Diagnósticos</a><a href="receitas.html">Receitas</a><a href="ingnomia.html" aria-current="page">Ingnomia</a></nav>
+</header>
+<main>
+<section id="login" class="login">
+<div class="brand"><span class="mark">I</span><div><strong>Ingnomia</strong><small>DESIGN STUDIO</small></div></div>
+<h1>Seu universo de ideias.</h1><p>Organize os sistemas, entidades e catálogos do jogo em um só lugar.</p>
+<form id="loginForm">
+<label>E-mail<input id="email" type="email" autocomplete="email" required></label>
+<label>Senha<input id="password" type="password" autocomplete="current-password" required minlength="6"></label>
+<button class="primary" type="submit">Entrar</button><button type="button" id="signup">Criar conta</button>
+</form>
+<p id="authMessage" role="status"></p>
+</section>
+<section id="studio" hidden>
+<header class="studio-head"><div class="brand"><span class="mark">I</span><div><strong>Ingnomia</strong><small>DESIGN STUDIO</small></div></div><div class="account"><span id="account"></span><button id="refresh">Atualizar</button><button id="logout">Sair</button></div></header>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="workspace">
+<aside><div class="sidebar-head"><strong>Biblioteca</strong><button id="addGroup" title="Novo grupo">+ Grupo</button></div><button class="all" id="allRecords">Todas as ideias</button><div id="categories"></div><button id="addCategory" class="full">+ Nova categoria</button><label class="check archive-toggle"><input type="checkbox" id="archived"> Ver arquivados</label></aside>
+<div class="content">
+<div class="heading"><div><div id="breadcrumb" class="crumb"></div><h1 id="heading">Todas as ideias</h1><p id="summary"></p></div><div id="categoryActions" class="actions"></div></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Pesquisar nome, descrição, código..." aria-label="Pesquisar ideias"><select id="view" aria-label="Modo de visualização"><option value="table">Tabela</option><option value="cards">Cartões</option></select><button class="primary" id="addRecord">+ Novo registro</button></div>
+<div id="records"></div>
+</div></div></section>
+</main>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Fechar">×</button></div><div id="dialogBody"></div><p id="dialogMessage" role="status"></p></dialog>
+</body></html>
