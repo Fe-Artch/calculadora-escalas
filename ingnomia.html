@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ingnomia Design Studio</title>
-<link rel="stylesheet" href="ingnomia.css">
+<link rel="stylesheet" href="ingnomia.css?v=1.4">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script defer src="ingnomia.js"></script>
+<script defer src="ingnomia.js?v=1.4"></script>
+<script defer src="ingnomia-sprites.js?v=1.4"></script>
 </head>
 <body>
 <header class="top">
@@ -23,15 +24,36 @@
 <p id="authMessage" role="status"></p>
 </section>
 <section id="studio" hidden>
-<header class="studio-head"><div class="brand"><span class="mark">I</span><div><strong>Ingnomia</strong><small>DESIGN STUDIO</small></div></div><div class="account"><span id="account"></span><button id="refresh">Atualizar</button><button id="logout">Sair</button></div></header>
+<header class="studio-head"><div class="brand"><span class="mark">I</span><div><strong>Ingnomia</strong><small>DESIGN STUDIO</small></div></div><div class="account"><span id="account"></span><button id="spriteOpen" type="button">Sprites</button><button id="refresh">Atualizar</button><button id="logout">Sair</button></div></header>
 <div id="status" role="status" aria-live="polite"></div>
-<div class="workspace">
-<aside><div class="sidebar-head"><strong>Biblioteca</strong><button id="addGroup" title="Novo grupo">+ Grupo</button></div><button class="all" id="allRecords">Todas as ideias</button><div id="categories"></div><button id="addCategory" class="full">+ Nova categoria</button><label class="check archive-toggle"><input type="checkbox" id="archived"> Ver arquivados</label></aside>
+<div id="ideasWorkspace"><div class="mobile-category-wrap"><div class="mobile-nav"><label>Categoria<select id="mobileCategory" aria-label="Escolher categoria"><option value="">Todas as ideias</option></select></label><button id="libraryToggle" type="button" aria-expanded="false">Organizar biblioteca</button></div></div><div class="workspace">
+<aside id="libraryPanel"><div class="sidebar-head"><strong>Biblioteca</strong><button id="addGroup" title="Novo grupo">+ Grupo</button></div><button class="all" id="allRecords">Todas as ideias</button><div id="categories"></div><button id="addCategory" class="full">+ Nova categoria</button><label class="check archive-toggle"><input type="checkbox" id="archived"> Ver arquivados</label></aside>
 <div class="content">
 <div class="heading"><div><div id="breadcrumb" class="crumb"></div><h1 id="heading">Todas as ideias</h1><p id="summary"></p></div><div id="categoryActions" class="actions"></div></div>
-<div class="toolbar"><input id="search" type="search" placeholder="Pesquisar nome, descrição, código..." aria-label="Pesquisar ideias"><select id="view" aria-label="Modo de visualização"><option value="table">Tabela</option><option value="cards">Cartões</option></select><button class="primary" id="addRecord">+ Novo registro</button></div>
-<div id="records"></div>
-</div></div></section>
+<div class="toolbar"><input id="search" type="search" placeholder="Pesquisar nome, descrição, código..." aria-label="Pesquisar ideias"><select id="view" aria-label="Modo de visualização"><option value="list">Lista</option><option value="table" selected>Tabela</option><option value="cards">Cartões</option></select><button id="filterToggle" type="button" aria-expanded="false">Filtros</button><button class="primary" id="addRecord">+ Novo registro</button></div>
+<div id="filterPanel" class="filter-panel" hidden></div><p id="resultCount" class="result-count" aria-live="polite"></p><div id="records"></div><nav id="pagination" class="pagination" aria-label="Páginas de registros"></nav>
+</div></div></div>
+<section id="spritesStudio" class="sprites-studio" hidden>
+<div class="sprite-editor-head"><div><h1>Biblioteca de sprites</h1><p class="muted">Imagens originais, recortes, variantes e vínculos com as ideias.</p></div><div class="actions"><button type="button" id="spriteReload">Atualizar biblioteca</button><button type="button" id="spriteBack">Voltar às ideias</button></div></div>
+<p id="spriteFieldContext" class="notice" hidden></p>
+<p id="spriteStatus" role="status" aria-live="polite"></p>
+<div id="spriteContent">
+<div class="sprite-workspace">
+<section class="sprite-sources"><h2>Imagens originais</h2>
+<label>Tipo de upload<select id="spriteKind"><option value="individual">Sprites individuais</option><option value="sheet">Spritesheets</option></select></label>
+<label class="upload-box">Adicionar imagens<input type="file" id="spriteUpload" accept="image/png,image/jpeg,image/webp" multiple></label>
+<p class="muted">PNG, JPEG ou WebP · até 10 MB e 4096 × 4096 por imagem.</p>
+<input type="search" id="spriteAssetSearch" placeholder="Pesquisar imagens…" aria-label="Pesquisar imagens originais">
+<div id="spriteAssets" class="sprite-assets"></div>
+</section>
+<section class="sprite-editor" id="spriteEditor"><p class="muted">Selecione uma imagem ou um sprite.</p></section>
+</div>
+<section class="sprite-catalog"><div class="sprite-editor-head"><h2>Sprites criados</h2><p id="spriteCount" class="muted" aria-live="polite"></p></div>
+<div class="sprite-controls"><label>Pesquisar sprite<input id="spriteSearch" type="search" placeholder="Nome, direção, variação…"></label><label>Pesquisar registro<input id="spriteRecordSearch" type="search" placeholder="Animal, planta, objeto…"></label><label>Mostrar vínculos<select id="spriteRecordFilter"><option value="">Todos os registros</option></select></label></div>
+<div class="sprite-export"><div class="actions"><button id="spriteSelectVisible" type="button">Selecionar visíveis</button><button id="spriteClearSelection" type="button">Limpar seleção</button></div><label>Exportar<select id="spriteExportMode"><option value="selected">Sprites selecionados</option><option value="visible">Resultado do filtro</option><option value="linked">Todos os sprites vinculados</option></select></label><button id="spriteExport" class="primary" type="button">Exportar ZIP (PNG + JSON)</button></div>
+<div id="spriteList" class="sprite-list"></div></section>
+</div></section>
+</section>
 </main>
 <dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Fechar">×</button></div><div id="dialogBody"></div><p id="dialogMessage" role="status"></p></dialog>
 </body></html>
